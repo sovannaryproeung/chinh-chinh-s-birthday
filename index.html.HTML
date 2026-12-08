@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Chinh Chinh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@400;500&family=Noto+Sans+Khmer:wght@400;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffffff; --bg2:#fff5f8; --ink:#2b2430; --muted:#7a6f82;
+  --tile:#ffffff; --line:#f1dfe6; --accent:#e8789a; --accent2:#f6b8cb; --shadow:rgba(232,120,154,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1720; --bg2:#241c29; --ink:#fbf4f7; --muted:#c4b6cc;
+    --tile:#2a212f; --line:#3e3146; --accent:#f08fae; --accent2:#7a3f55; --shadow:rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1720; --bg2:#241c29; --ink:#fbf4f7; --muted:#c4b6cc;
+  --tile:#2a212f; --line:#3e3146; --accent:#f08fae; --accent2:#7a3f55; --shadow:rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit;}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 60%);
+  color:var(--ink);
+  font-family:"Poppins","Noto Sans Khmer",system-ui,sans-serif;
+  line-height:1.6; text-align:center;
+}
+main{max-width:760px; margin:0 auto; padding:56px 20px 72px; position:relative; z-index:2;}
+h1{
+  font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:600;
+  font-size:clamp(2.6rem,10vw,5rem); line-height:1.1; margin:8px 0 12px; letter-spacing:.01em;
+}
+.date{color:var(--muted); margin:0 0 36px; font-size:1.05rem;}
+.cake{font-size:4rem; display:inline-block; animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.status{font-size:1.15rem; font-weight:500; margin:0 0 18px; min-height:1.8em;}
+.timer{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:520px; margin:0 auto 32px;}
+.tile{
+  background:var(--tile); border:1px solid var(--line); border-radius:18px;
+  padding:18px 6px 14px; box-shadow:0 8px 24px var(--shadow);
+}
+.tile b{display:block; font-size:clamp(1.8rem,8vw,2.8rem); font-weight:500; font-variant-numeric:tabular-nums; color:var(--accent); line-height:1.1;}
+.tile span{font-size:.85rem; color:var(--muted);}
+.music{
+  font:inherit; font-weight:500; cursor:pointer; color:#fff; background:var(--accent);
+  border:0; border-radius:999px; padding:14px 30px; font-size:1rem;
+  box-shadow:0 8px 22px var(--shadow); transition:transform .15s, box-shadow .15s;
+}
+.music:hover{transform:translateY(-2px);}
+.music:focus-visible{outline:3px solid var(--accent2); outline-offset:3px;}
+.wish{
+  margin:56px auto 0; max-width:560px; padding:30px 26px;
+  background:var(--tile); border:1px solid var(--line); border-radius:24px;
+  box-shadow:0 8px 24px var(--shadow);
+}
+.wish h2{font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:600; font-size:1.6rem; margin:0 0 12px;}
+.wish p{margin:0 0 10px; color:var(--muted);}
+.wish p.km{color:var(--ink);}
+.sig{margin-top:14px; color:var(--accent);}
+.balloon{position:fixed; bottom:-90px; font-size:2.6rem; z-index:1; pointer-events:none; animation:rise linear infinite; opacity:.9;}
+@keyframes rise{to{transform:translateY(-120vh) rotate(12deg);}}
+.confetti{position:fixed; top:-20px; width:9px; height:14px; z-index:3; pointer-events:none; border-radius:2px; animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
+@media (prefers-reduced-motion:reduce){
+  .balloon,.confetti,.cake{animation:none;}
+  .balloon,.confetti{display:none;}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="cake" aria-hidden="true">🎂</div>
+  <h1>Happy Birthday,<br>Chinh Chinh</h1>
+  <p class="date">9 December 2026</p>
+
+  <p class="status" id="status" aria-live="polite">Counting down to her birthday…</p>
+  <div class="timer" id="timer">
+    <div class="tile"><b id="d">00</b><span>Days</span></div>
+    <div class="tile"><b id="h">00</b><span>Hours</span></div>
+    <div class="tile"><b id="m">00</b><span>Minutes</span></div>
+    <div class="tile"><b id="s">00</b><span>Seconds</span></div>
+  </div>
+
+  <button class="music" id="music" type="button">🎵 Play birthday music</button>
+
+  <section class="wish">
+    <h2>A wish for you</h2>
+    <p class="km">សូមជូនពរឲ្យ Chinh Chinh មានសុខភាពល្អ សុភមង្គល និងសំណាងល្អគ្រប់ពេលវេលា។ សូមឲ្យក្តីសុបិនទាំងអស់របស់អ្នកក្លាយជាការពិត។</p>
+    <p>May this year bring you joy, good health and every little thing that makes you smile.</p>
+    <p class="sig">With love, from your friend 🤍</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var target = new Date(2026, 11, 9, 0, 0, 0);          // 9 Dec 2026, 00:00
+  var endOfDay = new Date(2026, 11, 10, 0, 0, 0);
+  var $ = function(id){return document.getElementById(id);};
+  var pad = function(n){return String(n).padStart(2,"0");};
+
+  function tick(){
+    var now = new Date(), diff = target - now;
+    if (diff <= 0){
+      $("d").textContent=$("h").textContent=$("m").textContent=$("s").textContent="00";
+      $("status").textContent = now < endOfDay
+        ? "🎉 It’s today! Happy Birthday, Chinh Chinh! 🎉"
+        : "Her birthday was on 9 December. I hope it was wonderful!";
+      return;
+    }
+    var t = Math.floor(diff/1000);
+    $("d").textContent = pad(Math.floor(t/86400));
+    $("h").textContent = pad(Math.floor(t%86400/3600));
+    $("m").textContent = pad(Math.floor(t%3600/60));
+    $("s").textContent = pad(t%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* balloons and confetti */
+  var colors = ["#f6b8cb","#e8789a","#ffd6e0","#f9c9a8","#c9b6f2","#b8e0f6"];
+  var balloons = ["🎈","🎈","🎈","🤍","🎀"];
+  for (var i=0;i<9;i++){
+    var b=document.createElement("div"); b.className="balloon"; b.setAttribute("aria-hidden","true");
+    b.textContent=balloons[i%balloons.length];
+    b.style.left=(5+i*11)+"%";
+    b.style.animationDuration=(12+Math.random()*10)+"s";
+    b.style.animationDelay=(-Math.random()*14)+"s";
+    document.body.appendChild(b);
+  }
+  for (var j=0;j<28;j++){
+    var c=document.createElement("span"); c.className="confetti"; c.setAttribute("aria-hidden","true");
+    c.style.left=Math.random()*100+"%";
+    c.style.background=colors[j%colors.length];
+    c.style.animationDuration=(7+Math.random()*7)+"s";
+    c.style.animationDelay=(-Math.random()*10)+"s";
+    document.body.appendChild(c);
+  }
+
+  /* birthday music made in the browser (no audio file needed) */
+  var N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  var song=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+            ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+            ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+            ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2]];
+  var beat=.5, ctx=null, loopTimer=null, playing=false, btn=$("music");
+
+  function schedule(){
+    var t=ctx.currentTime+.1;
+    song.forEach(function(n){
+      var o=ctx.createOscillator(), g=ctx.createGain(), len=n[1]*beat;
+      o.type="triangle"; o.frequency.value=N[n[0]];
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.25,t+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+len*.95);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t+len);
+      t+=len;
+    });
+    loopTimer=setTimeout(schedule,(t-ctx.currentTime+1)*1000);
+  }
+  function start(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      ctx=new AC(); schedule(); playing=true;
+      btn.textContent="⏸ Pause music";
+    }catch(e){ btn.textContent="Music is not supported here"; }
+  }
+  function stop(){
+    clearTimeout(loopTimer);
+    if(ctx){ctx.close(); ctx=null;}
+    playing=false; btn.textContent="🎵 Play birthday music";
+  }
+  btn.addEventListener("click",function(){ playing?stop():start(); });
+})();
+</script>
+</body>
+</html>
